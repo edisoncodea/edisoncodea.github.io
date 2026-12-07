@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller en vivo: tu portafolio publicado en internet · Edison Suárez</title>
+<meta name="claude:search" content="Página de venta de un taller en vivo de dos horas para principiantes que crean y publican su portafolio web con GitHub Pages. Muestra una barra de navegador que escribe una dirección y revela una página publicada, los pasos del taller, qué incluye, detalles, garantía y preguntas frecuentes. Landing page de curso de programación.">
+<meta name="description" content="Taller en vivo de 2 horas: creas tu página personal y la publicas en internet, aunque nunca hayas programado. Sábado 16 de enero de 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#F5F5F5;
+    --tinta:#14161B;
+    --gris:#5A606B;
+    --linea:#D9DCE1;
+    --azul:#2563EB;
+    --azul-osc:#1D4FC4;
+    --amarillo:#FFCC00;
+    --verde:#00B37E;
+    --display:'Bricolage Grotesque', system-ui, sans-serif;
+    --texto:'Public Sans', system-ui, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:18px;line-height:1.6}
+  a{color:var(--azul)}
+  :focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+  .envoltura{max-width:1080px;margin:0 auto;padding:0 24px}
+  .estrecho{max-width:680px}
+
+  /* Cabecera */
+  header{padding:24px 0}
+  header .envoltura{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .firma{font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none;color:var(--tinta)}
+  .enlace-cupo{font-weight:700;text-decoration:none;padding:10px 18px;border:2px solid var(--tinta);border-radius:999px;color:var(--tinta);font-size:16px}
+  .enlace-cupo:hover{background:var(--tinta);color:var(--papel)}
+
+  /* Portada: la barra de direcciones es el momento memorable */
+  .portada{padding-top:48px;padding-bottom:72px}
+  .navegador{background:#fff;border:2px solid var(--tinta);border-radius:14px;box-shadow:8px 8px 0 var(--tinta);overflow:hidden;max-width:760px}
+  .barra{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:2px solid var(--tinta);background:#fff}
+  .puntos{display:flex;gap:6px;flex-shrink:0}
+  .puntos i{width:12px;height:12px;border-radius:50%;border:2px solid var(--tinta);display:block}
+  .direccion{flex:1;display:flex;align-items:center;gap:8px;background:var(--papel);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:17px;min-width:0;overflow:hidden;white-space:nowrap}
+  .candado{flex-shrink:0;color:var(--gris)}
+  .escrito{color:var(--tinta)}
+  .cursor{display:inline-block;width:2px;height:1.1em;background:var(--tinta);margin-left:1px;animation:parpadeo 1s steps(1) infinite;vertical-align:text-bottom}
+  @keyframes parpadeo{50%{opacity:0}}
+  .lienzo{padding:28px 24px 32px;min-height:150px;position:relative}
+  .esqueleto{display:grid;gap:10px;transition:opacity .4s}
+  .esqueleto span{display:block;height:14px;border-radius:7px;background:var(--linea)}
+  .esqueleto span:nth-child(1){width:46%;height:26px}
+  .esqueleto span:nth-child(2){width:80%}
+  .esqueleto span:nth-child(3){width:64%}
+  .publicada{position:absolute;inset:28px 24px 32px;opacity:0;transition:opacity .5s}
+  .publicada strong{font-family:var(--display);font-size:30px;line-height:1.1;display:block}
+  .publicada p{color:var(--gris);margin-top:6px}
+  .sello{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:var(--verde);font-size:16px}
+  .sello::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--verde)}
+  .navegador.lista .esqueleto{opacity:0}
+  .navegador.lista .publicada{opacity:1}
+
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.02em;margin:56px 0 20px;max-width:15ch}
+  .bajada{font-size:21px;max-width:34em;color:#2A2E36}
+  .datos-rapidos{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 32px;font-weight:700}
+  .boton{display:inline-block;background:var(--amarillo);color:var(--tinta);font-family:var(--display);font-weight:700;font-size:21px;text-decoration:none;padding:16px 28px;border:2px solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--tinta);transition:transform .12s, box-shadow .12s}
+  .boton:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta)}
+  .boton:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--tinta)}
+  .nota-boton{font-size:15px;color:var(--gris);margin-top:12px}
+
+  section{padding:72px 0;border-top:2px solid var(--tinta)}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.01em;margin-bottom:28px;max-width:20ch}
+
+  /* Pasos: es una secuencia real, por eso va numerada */
+  .pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:paso}
+  .pasos li{counter-increment:paso}
+  .pasos li::before{content:counter(paso);font-family:var(--display);font-weight:800;font-size:56px;line-height:1;color:var(--azul);display:block;margin-bottom:10px}
+  .pasos h3{font-family:var(--display);font-size:23px;margin-bottom:6px}
+  .pasos p{color:#2A2E36}
+
+  .dos-col{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .lista-simple{list-style:none;display:grid;gap:14px}
+  .lista-simple li{padding-left:30px;position:relative}
+  .lista-simple li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:10px;border-left:3px solid var(--azul);border-bottom:3px solid var(--azul);transform:rotate(-45deg)}
+
+  .ficha{background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:8px 28px}
+  .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:0 24px}
+  .ficha dt,.ficha dd{padding:16px 0;border-bottom:1px solid var(--linea)}
+  .ficha dt{font-weight:700}
+  .ficha dt:last-of-type,.ficha dd:last-of-type{border-bottom:0}
+  .precio-tachado{text-decoration:line-through;color:var(--gris);margin-left:6px}
+
+  .garantia{background:var(--amarillo);border:2px solid var(--tinta);border-radius:14px;padding:28px;margin-top:32px}
+  .garantia strong{font-family:var(--display);font-size:24px;display:block;margin-bottom:6px}
+
+  .sobre p+p{margin-top:16px}
+
+  details{border-bottom:1px solid var(--linea);padding:18px 0}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";font-family:var(--display);font-size:26px;line-height:1;color:var(--azul)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:#2A2E36}
+
+  .cierre{text-align:left}
+  .cierre .alternativa{margin-top:18px;font-size:16px}
+
+  footer{padding:40px 0 56px;border-top:2px solid var(--tinta);font-size:15px;color:var(--gris)}
+  footer p+p{margin-top:8px}
+
+  @media (max-width:760px){
+    body{font-size:17px}
+    .pasos,.dos-col{grid-template-columns:1fr}
+    .ficha dl{grid-template-columns:1fr}
+    .ficha dt{border-bottom:0;padding-bottom:0}
+    .ficha dd{padding-top:4px}
+    .navegador{box-shadow:5px 5px 0 var(--tinta)}
+    .direccion{font-size:14px}
+    .lienzo{min-height:190px}
+    .enlace-cupo{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none}
+    .esqueleto,.publicada,.boton{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="envoltura">
+    <a class="firma" href="#">Edison Suárez</a>
+    <a class="enlace-cupo" href="#inscripcion">Reservar cupo</a>
+  </div>
+</header>
+
+<main>
+  <div class="envoltura portada">
+    <div class="navegador" id="navegador" aria-hidden="true">
+      <div class="barra">
+        <div class="puntos"><i></i><i></i><i></i></div>
+        <div class="direccion">
+          <svg class="candado" width="14" height="16" viewBox="0 0 14 16" fill="none"><rect x="1" y="7" width="12" height="8" rx="2" stroke="currentColor" stroke-width="2"/><path d="M4 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="escrito" id="escrito"></span><span class="cursor"></span>
+        </div>
+      </div>
+      <div class="lienzo">
+        <div class="esqueleto"><span></span><span></span><span></span></div>
+        <div class="publicada">
+          <strong>Hola, soy Laura.</strong>
+          <p>Estoy aprendiendo a programar. Estos son mis primeros proyectos.</p>
+          <span class="sello">Publicada en internet</span>
+        </div>
+      </div>
+    </div>
+
+    <h1>Tu portafolio publicado en internet, en 2 horas</h1>
+    <p class="bajada">Un taller en vivo para crear tu página personal con código y publicarla con tu propio enlace. Aunque nunca hayas escrito una línea de código.</p>
+    <div class="datos-rapidos">
+      <span>Sábado 16 de enero de 2027</span>
+      <span>9:00 a 11:00 a. m. (Colombia)</span>
+      <span>Solo 10 cupos</span>
+    </div>
+    <a class="boton" href="#inscripcion">Reservar mi cupo</a>
+    <p class="nota-boton">39.900 COP para los primeros 5 cupos. Si no sales con tu página publicada, te devolvemos el dinero.</p>
+  </div>
+
+  <section>
+    <div class="envoltura">
+      <h2>Qué vas a hacer en las 2 horas</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Preparar tu espacio</h3>
+          <p>Creas una cuenta gratuita en GitHub, el sitio donde los programadores guardan su código. Te acompaño clic por clic.</p>
+        </li>
+        <li>
+          <h3>Escribir tu página</h3>
+          <p>Partes de una plantilla y la haces tuya: tu nombre, tu foto, lo que sabes hacer y tus proyectos. Entiendes qué hace cada parte del código.</p>
+        </li>
+        <li>
+          <h3>Publicarla</h3>
+          <p>Activas GitHub Pages y tu página queda en <strong>tu-usuario.github.io</strong>. Un enlace que puedes mandar a empresas, clientes o amigos.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltura dos-col">
+      <div>
+        <h2>Qué te llevas</h2>
+        <ul class="lista-simple">
+          <li>Tu portafolio publicado en internet, con tu propio enlace</li>
+          <li>La plantilla del taller, comentada en español</li>
+          <li>La grabación de la sesión</li>
+          <li>Una guía paso a paso para seguir mejorando tu página</li>
+          <li>30 días en un grupo de WhatsApp para resolver dudas</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Es para ti si…</h2>
+        <ul class="lista-simple">
+          <li>Quieres empezar a programar y no sabes por dónde</li>
+          <li>Estás buscando trabajo y necesitas mostrar lo que sabes</li>
+          <li>Ya viste tutoriales, pero nunca terminaste algo propio</li>
+          <li>Tienes un emprendimiento y quieres una página sencilla</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="inscripcion">
+    <div class="envoltura estrecho">
+      <h2>Detalles del taller</h2>
+      <div class="ficha">
+        <dl>
+          <dt>Fecha</dt><dd>Sábado 16 de enero de 2027</dd>
+          <dt>Hora</dt><dd>9:00 a 11:00 a. m., hora de Colombia</dd>
+          <dt>Lugar</dt><dd>En vivo por videollamada. Te enviamos el enlace al correo.</dd>
+          <dt>Cupos</dt><dd>10 personas, para ayudarte uno a uno</dd>
+          <dt>Precio</dt><dd>39.900 COP los primeros 5 cupos <span class="precio-tachado">49.900 COP</span></dd>
+          <dt>Necesitas</dt><dd>Un computador con navegador e internet, y un correo electrónico</dd>
+        </dl>
+      </div>
+      <div class="garantia">
+        <strong>Si no sales con tu página publicada, te devolvemos el 100 %.</strong>
+        La garantía aplica a quienes asisten y siguen los pasos del taller.
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre">
+    <div class="envoltura estrecho">
+      <h2>Quién da el taller</h2>
+      <p>Soy Edison Suárez y enseño programación a personas que empiezan desde cero y sé dónde se traban: en las rutas de archivos, en el primer error rojo y en el miedo a romper algo.</p>
+      <p>Este taller está pensado para que eso no te detenga. Vamos despacio, en grupo pequeño, y nadie se queda atrás.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltura estrecho">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿De verdad no necesito saber programar?</summary>
+        <p>No. El taller empieza desde cero. Solo necesitas saber usar un navegador y tener un correo electrónico.</p>
+      </details>
+      <details>
+        <summary>¿Puedo hacerlo desde el celular?</summary>
+        <p>No. Para escribir el código necesitas un computador o un portátil con internet.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si no puedo asistir ese día?</summary>
+        <p>Escríbenos antes del taller y buscamos una solución. Siempre recibes la grabación y la guía, y puedes escribir tus dudas en el grupo.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta publicar la página?</summary>
+        <p>Nada. GitHub y GitHub Pages son gratuitos para páginas personales.</p>
+      </details>
+      <details>
+        <summary>¿Cómo pago?</summary>
+        <p>Escríbenos por mensaje directo en Instagram y te enviamos el enlace de pago. Puedes pagar con tarjeta o por transferencia.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="envoltura estrecho">
+      <h2>Reserva tu cupo</h2>
+      <p class="bajada">Quedan 10 cupos. Los primeros 5 cuestan 39.900 COP.</p>
+      <p style="margin-top:28px"><a class="boton" href="https://ig.me/m/edisoncodea">Reservar mi cupo por mensaje</a></p>
+      <p class="alternativa">Te respondemos en Instagram, <a href="https://www.instagram.com/edisoncodea/">@edisoncodea</a>, con el enlace de pago y los detalles.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p>Edison Suárez · Programación y ciberseguridad desde cero · <a href="https://www.instagram.com/edisoncodea/">Instagram</a> · <a href="https://www.youtube.com/@edisondarleysuarezrios">YouTube</a></p>
+    <p>Esta página no recoge datos personales. La inscripción se gestiona por mensaje directo y el pago en la plataforma que te indiquemos, según sus condiciones.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var url = 'laura-dev.github.io';
+    var destino = document.getElementById('escrito');
+    var nav = document.getElementById('navegador');
+    var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducir){ destino.textContent = url; nav.classList.add('lista'); return; }
+    var i = 0;
+    setTimeout(function escribir(){
+      destino.textContent = url.slice(0, ++i);
+      if (i < url.length) setTimeout(escribir, 70 + Math.random()*60);
+      else setTimeout(function(){ nav.classList.add('lista'); }, 450);
+    }, 700);
+  })();
+</script>
+</body>
+</html>
